@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mi Tratamiento - Magdalena</title>
+  
+  <!-- Configuración PWA y SEO -->
+  <meta name="theme-color" content="#FF7A59">
+  <meta name="description" content="Aplicación de control y monitoreo de tratamiento médico para Magdalena.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mi Salud">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fuente Outfit para máxima legibilidad y calidez -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Contenedor Principal de la App -->
+  <div class="app-container">
+    
+    <!-- Encabezado de la Aplicación -->
+    <header class="app-header">
+      <div class="header-info">
+        <h1>¡Hola, Magdalena! 🌸</h1>
+        <p id="current-date-display" class="header-date">Cargando fecha...</p>
+      </div>
+      
+      <!-- Indicador de Progreso Diario -->
+      <div class="progress-container">
+        <div class="progress-ring-box">
+          <svg class="progress-ring" width="60" height="60">
+            <circle class="progress-ring-bg" stroke="#FFF0EC" stroke-width="6" fill="transparent" r="24" cx="30" cy="30"/>
+            <circle id="progress-ring-circle" class="progress-ring-bar" stroke="#FF7A59" stroke-width="6" fill="transparent" r="24" cx="30" cy="30" stroke-dasharray="150.79" stroke-dashoffset="150.79"/>
+          </svg>
+          <div id="progress-percentage" class="progress-text">0%</div>
+        </div>
+        <div class="progress-details">
+          <span class="progress-title">Progreso de hoy</span>
+          <span id="progress-summary" class="progress-subtitle">0 de 0 completados</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Indicador de Fecha Simulada (Alerta si está activa) -->
+    <div id="simulated-date-alert" class="simulated-alert hidden">
+      <span>⚠️ Modo Simulación de Fecha Activo</span>
+      <button id="reset-simulated-date-btn">Volver a hoy</button>
+    </div>
+
+    <!-- Contenido de las Pestañas -->
+    <main class="app-content">
+      
+      <!-- Pestaña 1: HOY -->
+      <section id="tab-hoy" class="tab-pane active">
+        <!-- Lista de Medicamentos agrupados por momentos del día -->
+        <div class="med-groups-container">
+          
+          <!-- Bloque MAÑANA -->
+          <div class="time-group-section" id="group-morning">
+            <h2 class="group-title"><span class="group-icon">🌅</span> Mañana / Desayuno</h2>
+            <div class="med-list" id="list-morning">
+              <!-- Medicamentos de la mañana insertados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Bloque ALMUERZO -->
+          <div class="time-group-section" id="group-lunch">
+            <h2 class="group-title"><span class="group-icon">☀️</span> Almuerzo</h2>
+            <div class="med-list" id="list-lunch">
+              <!-- Medicamentos del almuerzo insertados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Bloque NOCHE -->
+          <div class="time-group-section" id="group-night">
+            <h2 class="group-title"><span class="group-icon">🌙</span> Noche</h2>
+            <div class="med-list" id="list-night">
+              <!-- Medicamentos de la noche insertados dinámicamente -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Pestaña 2: CALENDARIO -->
+      <section id="tab-calendario" class="tab-pane">
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button id="prev-month-btn" aria-label="Mes anterior" class="btn-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <h2 id="calendar-month-year">Junio 2026</h2>
+            <button id="next-month-btn" aria-label="Mes siguiente" class="btn-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+          
+          <!-- Días de la semana -->
+          <div class="calendar-weekdays">
+            <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+          </div>
+          
+          <!-- Cuadrícula del calendario -->
+          <div id="calendar-grid" class="calendar-grid">
+            <!-- Días insertados por Javascript -->
+          </div>
+        </div>
+
+        <!-- Leyenda de colores -->
+        <div class="calendar-legend">
+          <div class="legend-item">
+            <span class="legend-color taken-all"></span>
+            <span class="legend-label">Todo tomado</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color taken-some"></span>
+            <span class="legend-label">Parcial</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color taken-none"></span>
+            <span class="legend-label">Pendiente/Ninguno</span>
+          </div>
+        </div>
+
+        <!-- Detalle del Día Seleccionado -->
+        <div class="day-detail-card">
+          <h3 id="selected-day-title">Detalles del día</h3>
+          <div id="selected-day-meds" class="selected-day-meds-list">
+            <!-- Medicamentos tomados/pendientes de este día -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Pestaña 3: CONFIGURACIÓN -->
+      <section id="tab-configuracion" class="tab-pane">
+        
+        <!-- Tarjeta de Control Hidroferol -->
+        <div class="config-card card-hidroferol">
+          <div class="card-badge">Tratamiento Quincenal</div>
+          <h3>Caja de Hidroferol 💊</h3>
+          <p class="config-description">Magdalena toma 1 pastilla cada 2 semanas desde el 7 de Junio de 2026. Al terminar las 6 dosis de la caja, el tratamiento muta a Vitamina D todos los días en la mañana.</p>
+          
+          <div class="hidroferol-status-container">
+            <div class="progress-bar-wrapper">
+              <div class="progress-bar-info">
+                <span id="hidroferol-pill-counter">Dosis tomadas: 1 de 6</span>
+                <span id="hidroferol-pill-percent">16%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="hidroferol-progress-fill" class="progress-bar-fill" style="width: 16%"></div>
+              </div>
+            </div>
+            <div class="next-dose-alert">
+              <span class="info-label">Próxima toma programada:</span>
+              <strong id="hidroferol-next-date">Domingo, 21 de Junio de 2026</strong>
+            </div>
+            <div id="hidroferol-mutated-message" class="mutated-message hidden">
+              ✨ ¡Caja terminada! Ahora se toma <strong>Vitamina D normal</strong> todas las mañanas.
+            </div>
+          </div>
+          
+          <div class="card-actions">
+            <button id="btn-refill-hidroferol" class="btn btn-secondary">
+              🛒 Iniciar Nueva Caja (6 dosis)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Notificaciones y WhatsApp -->
+        <div class="config-card">
+          <h3>Recordatorios de WhatsApp 📱</h3>
+          <p class="config-description">Activa esta opción para recibir notificaciones del navegador en el celular que te permiten abrir directamente WhatsApp con un recordatorio.</p>
+          
+          <div class="setting-toggle-row">
+            <div class="toggle-info">
+              <strong>Notificaciones Locales + WhatsApp</strong>
+              <span>Requiere permiso de notificaciones</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="whatsapp-reminders-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div id="whatsapp-settings-detail" class="whatsapp-details-section hidden">
+            <div class="input-group">
+              <label for="whatsapp-phone">Enviar aviso a (Número de WhatsApp opcional):</label>
+              <input type="tel" id="whatsapp-phone" placeholder="Ej: +34600000000" class="input-text">
+              <small class="help-text">Si se deja vacío, se abrirá el chat sin un destinatario predefinido.</small>
+            </div>
+            
+            <button id="btn-test-notification" class="btn btn-primary btn-block">
+              🔔 Probar Notificación Ahora
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel de Simulación (SOLO PARA DESARROLLO/PRUEBAS) -->
+        <div class="config-card simulator-card">
+          <div class="card-badge warning">Pruebas</div>
+          <h3>Simulador de Fecha del Sistema 🕒</h3>
+          <p class="config-description">Permite simular el paso del tiempo para verificar las alarmas especiales de Hidroferol y el Progestágeno (empieza el 1 de Julio).</p>
+          
+          <div class="input-group">
+            <label for="simulator-date-input">Establecer fecha virtual:</label>
+            <input type="date" id="simulator-date-input" class="input-text" value="2026-06-10">
+          </div>
+          
+          <div class="simulator-quick-dates">
+            <button class="btn-quick-date" data-date="2026-06-07">7 Jun (Inicio Hidroferol)</button>
+            <button class="btn-quick-date" data-date="2026-06-10">10 Jun (Hoy inicial)</button>
+            <button class="btn-quick-date" data-date="2026-06-21">21 Jun (2ª toma Hidroferol)</button>
+            <button class="btn-quick-date" data-date="2026-07-01">1 Jul (Inicio Progestágeno)</button>
+            <button class="btn-quick-date" data-date="2026-07-13">13 Jul (Progestágeno inactivo)</button>
+            <button class="btn-quick-date" data-date="2026-08-16">16 Ago (6ª toma Hidroferol)</button>
+            <button class="btn-quick-date" data-date="2026-08-20">20 Ago (Muta a Vitamina D)</button>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Gestión de Datos -->
+        <div class="config-card">
+          <h3>Opciones Adicionales</h3>
+          <div class="card-actions">
+            <button id="btn-clear-data" class="btn btn-danger btn-block">
+              ⚠️ Restablecer Todos los Datos (Borrar Historial)
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Barra de Navegación Inferior (Fácil de pulsar en móvil) -->
+    <nav class="app-nav">
+      <button class="nav-btn active" data-tab="tab-hoy">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="nav-label">Hoy</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-calendario">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+        <span class="nav-label">Calendario</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-configuracion">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span class="nav-label">Ajustes</span>
+      </button>
+    </nav>
+    
+  </div>
+
+  <!-- Overlay para la felicitación animada (Confeti / Toma Exitosa) -->
+  <div id="congratulations-overlay" class="overlay hidden">
+    <div class="congrats-card animate-bounce">
+      <div class="checkmark-circle">
+        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+          <circle class="checkmark-circle-svg" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check-svg" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+      <h2>¡Dosis Tomada! 🌸</h2>
+      <p id="congrats-message">¡Muy bien, Magdalena! Sigue así.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

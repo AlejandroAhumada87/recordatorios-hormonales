@@ -1,0 +1,22 @@
+{
+  "short_name": "MiSalud",
+  "name": "Mi Tratamiento - Magdalena",
+  "description": "Aplicación de control y monitoreo de tratamiento médico para Magdalena.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#FCF8F6",
+  "theme_color": "#FF7A59",
+  "display": "standalone",
+  "orientation": "portrait"
+}

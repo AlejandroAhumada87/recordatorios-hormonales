@@ -203,15 +203,71 @@
           </div>
         </div>
 
+        <!-- Tarjeta de Alarma y Horarios -->
+        <div class="config-card">
+          <h3>Alarma de Sonido Natural ⏰</h3>
+          <p class="config-description">Configura alarmas sonoras relajantes (chime natural) que sonarán si tienes medicamentos pendientes a la hora indicada. Las alarmas continuarán sonando o se pospondrán hasta que completes las tomas.</p>
+          
+          <div class="setting-toggle-row">
+            <div class="toggle-info">
+              <strong>Activar Sonido de Alarma</strong>
+              <span>Chime natural relajante y no invasivo</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="alarm-sound-toggle" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label for="alarm-snooze-select">Intervalo de repetición (Snooze):</label>
+            <select id="alarm-snooze-select" class="input-text">
+              <option value="1">1 minuto (para pruebas)</option>
+              <option value="5" selected>5 minutos</option>
+              <option value="10">10 minutos</option>
+              <option value="15">15 minutos</option>
+            </select>
+          </div>
+
+          <div class="alarm-times-grid">
+            <div class="input-group">
+              <label for="time-morning">🌅 Mañana:</label>
+              <input type="time" id="time-morning" class="input-text" value="10:30">
+            </div>
+            <div class="input-group">
+              <label for="time-lunch">☀️ Almuerzo:</label>
+              <input type="time" id="time-lunch" class="input-text" value="14:00">
+            </div>
+            <div class="input-group">
+              <label for="time-night">🌙 Noche:</label>
+              <input type="time" id="time-night" class="input-text" value="22:00">
+            </div>
+          </div>
+
+          <button id="btn-test-chime" class="btn btn-secondary btn-block" style="margin-top: 10px;">
+            🔔 Escuchar Sonido Relajante
+          </button>
+          
+          <small class="help-text" style="margin-top: 12px; display: block; color: var(--text-muted); line-height: 1.4;">
+            ⚠️ <strong>Nota para móviles</strong>: Para asegurar que la alarma suene a tiempo, mantén la app abierta o guardada en tu pantalla de inicio como PWA.
+          </small>
+        </div>
+
         <!-- Panel de Simulación (SOLO PARA DESARROLLO/PRUEBAS) -->
         <div class="config-card simulator-card">
           <div class="card-badge warning">Pruebas</div>
-          <h3>Simulador de Fecha del Sistema 🕒</h3>
-          <p class="config-description">Permite simular el paso del tiempo para verificar las alarmas especiales de Hidroferol y el Progestágeno (empieza el 1 de Julio).</p>
+          <h3>Simulador de Fecha y Hora 🕒</h3>
+          <p class="config-description">Permite simular el paso del tiempo (fecha y hora) para verificar el funcionamiento de las alarmas y notificaciones especiales.</p>
           
-          <div class="input-group">
-            <label for="simulator-date-input">Establecer fecha virtual:</label>
-            <input type="date" id="simulator-date-input" class="input-text" value="2026-06-10">
+          <div class="simulator-datetime-inputs">
+            <div class="input-group">
+              <label for="simulator-date-input">Establecer fecha virtual:</label>
+              <input type="date" id="simulator-date-input" class="input-text" value="2026-06-10">
+            </div>
+            <div class="input-group">
+              <label for="simulator-time-input">Establecer hora virtual:</label>
+              <input type="time" id="simulator-time-input" class="input-text" value="10:29">
+            </div>
           </div>
           
           <div class="simulator-quick-dates">
@@ -268,6 +324,31 @@
       </div>
       <h2>¡Dosis Tomada! 🌸</h2>
       <p id="congrats-message">¡Muy bien, Magdalena! Sigue así.</p>
+    </div>
+  </div>
+
+  <!-- Overlay de Alarma Activa -->
+  <div id="alarm-overlay" class="overlay hidden">
+    <div class="alarm-card">
+      <div class="alarm-icon-container">
+        <div class="alarm-icon-ring"></div>
+        <span class="alarm-icon-emoji">🌸</span>
+      </div>
+      <h2>¡Hora de tus medicamentos!</h2>
+      <p class="alarm-subtitle">Magdalena, es momento de tomar tu dosis:</p>
+      
+      <div id="alarm-meds-list" class="alarm-meds-list">
+        <!-- Rellenado dinámicamente -->
+      </div>
+      
+      <div class="alarm-actions">
+        <button id="btn-alarm-take-all" class="btn btn-primary btn-block">
+          ✅ Marcar todos como tomados
+        </button>
+        <button id="btn-alarm-snooze" class="btn btn-secondary btn-block">
+          ⏰ Posponer (Snooze)
+        </button>
+      </div>
     </div>
   </div>
 

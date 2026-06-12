@@ -248,9 +248,16 @@
             🔔 Escuchar Sonido Relajante
           </button>
           
-          <small class="help-text" style="margin-top: 12px; display: block; color: var(--text-muted); line-height: 1.4;">
-            ⚠️ <strong>Nota para móviles</strong>: Para asegurar que la alarma suene a tiempo, mantén la app abierta o guardada en tu pantalla de inicio como PWA.
-          </small>
+          <div class="alarm-warning-box">
+            <h4>⚠️ Nota Importante sobre Teléfonos</h4>
+            <p>Debido a restricciones de seguridad y ahorro de batería de <strong>iOS y Android</strong>, las aplicaciones web (PWA) no pueden reproducir sonidos ni ejecutarse si cierras la aplicación por completo (deslizando la pestaña hacia arriba).</p>
+            <p><strong>Para garantizar el funcionamiento de la alarma:</strong></p>
+            <ul>
+              <li>Mantén la aplicación abierta (puede estar minimizada o en segundo plano, pero no la cierres deslizando).</li>
+              <li>Asegúrate de conceder permisos de <strong>Notificaciones</strong> en tu celular.</li>
+            </ul>
+            <p style="margin-top: 8px;"><em>💡 <strong>Recomendación:</strong> Configura una alarma de respaldo diaria en la aplicación "Reloj" nativa de tu teléfono, y utiliza esta PWA como lista de control interactiva para registrar y verificar la toma de tus medicamentos obligatorios.</em></p>
+          </div>
         </div>
 
         <!-- Panel de Simulación (SOLO PARA DESARROLLO/PRUEBAS) -->
